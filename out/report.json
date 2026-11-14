@@ -1,0 +1,185 @@
+{
+  "projectKey": "WEB",
+  "generatedAt": "2026-11-14T12:00:00.000Z",
+  "openCount": 12,
+  "doneCount": 2,
+  "ghostDone": [
+    {
+      "kind": "ghost-done",
+      "key": "WEB-101",
+      "summary": "Add password-reset email template",
+      "status": "In Progress",
+      "priority": "High",
+      "assignee": "ana",
+      "daysSinceUpdate": 25,
+      "confidence": "high",
+      "reason": "Targets fixVersion 2.4.0, which already shipped, but the issue is still In Progress.",
+      "action": "Close WEB-101 as Done (or move it out of the open backlog).",
+      "score": 14
+    },
+    {
+      "kind": "ghost-done",
+      "key": "WEB-102",
+      "summary": "Write unit tests for checkout totals",
+      "status": "To Do",
+      "priority": "Medium",
+      "assignee": "ben",
+      "daysSinceUpdate": 17,
+      "confidence": "high",
+      "reason": "Subtask of WEB-90, which is Done, but this subtask is still To Do.",
+      "action": "Close WEB-102 as Done (or move it out of the open backlog).",
+      "score": 13
+    },
+    {
+      "kind": "ghost-done",
+      "key": "WEB-103",
+      "summary": "Migrate legacy settings page to new design",
+      "status": "In Progress",
+      "priority": "Low",
+      "assignee": "ana",
+      "daysSinceUpdate": 44,
+      "confidence": "medium",
+      "reason": "Linked to WEB-88 and untouched for 44 days — the work looks finished.",
+      "action": "Close WEB-103 as Done (or move it out of the open backlog).",
+      "score": 12
+    }
+  ],
+  "stale": [
+    {
+      "kind": "stale",
+      "key": "WEB-104",
+      "summary": "Fix race condition in cart sync",
+      "status": "In Progress",
+      "priority": "Highest",
+      "assignee": "cara",
+      "daysSinceUpdate": 62,
+      "confidence": "high",
+      "reason": "No update in 62 days (last touched 2026-09-13).",
+      "action": "Nudge cara: still needed, or close WEB-104?",
+      "score": 310
+    },
+    {
+      "kind": "stale",
+      "key": "WEB-107",
+      "summary": "Audit third-party scripts for privacy compliance",
+      "status": "To Do",
+      "priority": "High",
+      "assignee": null,
+      "daysSinceUpdate": 51,
+      "confidence": "high",
+      "reason": "No update in 51 days (last touched 2026-09-24).",
+      "action": "Assign WEB-107 an owner, or close it if it is no longer needed.",
+      "score": 204
+    },
+    {
+      "kind": "stale",
+      "key": "WEB-105",
+      "summary": "Improve image lazy-loading on product pages",
+      "status": "To Do",
+      "priority": "Medium",
+      "assignee": "ben",
+      "daysSinceUpdate": 45,
+      "confidence": "high",
+      "reason": "No update in 45 days (last touched 2026-09-30).",
+      "action": "Nudge ben: still needed, or close WEB-105?",
+      "score": 135
+    },
+    {
+      "kind": "stale",
+      "key": "WEB-108",
+      "summary": " investigate flaky test",
+      "status": "To Do",
+      "priority": "Medium",
+      "assignee": null,
+      "daysSinceUpdate": 43,
+      "confidence": "high",
+      "reason": "No update in 43 days (last touched 2026-10-02).",
+      "action": "Assign WEB-108 an owner, or close it if it is no longer needed.",
+      "score": 129
+    },
+    {
+      "kind": "stale",
+      "key": "WEB-103",
+      "summary": "Migrate legacy settings page to new design",
+      "status": "In Progress",
+      "priority": "Low",
+      "assignee": "ana",
+      "daysSinceUpdate": 44,
+      "confidence": "high",
+      "reason": "No update in 44 days (last touched 2026-10-01).",
+      "action": "Nudge ana: still needed, or close WEB-103?",
+      "score": 88
+    },
+    {
+      "kind": "stale",
+      "key": "WEB-106",
+      "summary": "Update footer copyright year",
+      "status": "To Do",
+      "priority": "Low",
+      "assignee": "dana",
+      "daysSinceUpdate": 38,
+      "confidence": "high",
+      "reason": "No update in 38 days (last touched 2026-10-07).",
+      "action": "Nudge dana: still needed, or close WEB-106?",
+      "score": 76
+    },
+    {
+      "kind": "stale",
+      "key": "WEB-109",
+      "summary": "TODO",
+      "status": "To Do",
+      "priority": "Lowest",
+      "assignee": null,
+      "daysSinceUpdate": 40,
+      "confidence": "high",
+      "reason": "No update in 40 days (last touched 2026-10-05).",
+      "action": "Assign WEB-109 an owner, or close it if it is no longer needed.",
+      "score": 40
+    }
+  ],
+  "orphans": [
+    {
+      "kind": "orphan",
+      "key": "WEB-108",
+      "summary": " investigate flaky test",
+      "status": "To Do",
+      "priority": "Medium",
+      "assignee": null,
+      "daysSinceUpdate": 43,
+      "confidence": "high",
+      "reason": "No assignee, no description and no linked issues — nothing explains this ticket.",
+      "action": "Give WEB-108 an owner and a one-line description, or delete it.",
+      "score": 8
+    },
+    {
+      "kind": "orphan",
+      "key": "WEB-109",
+      "summary": "TODO",
+      "status": "To Do",
+      "priority": "Lowest",
+      "assignee": null,
+      "daysSinceUpdate": 40,
+      "confidence": "high",
+      "reason": "No assignee, no description and no linked issues — nothing explains this ticket.",
+      "action": "Give WEB-109 an owner and a one-line description, or delete it.",
+      "score": 6
+    }
+  ],
+  "health": {
+    "score": 73,
+    "grade": "C",
+    "breakdown": {
+      "ghostDoneCount": 3,
+      "ghostDonePenalty": 6,
+      "staleCount": 7,
+      "stalePenalty": 7,
+      "orphanCount": 2,
+      "orphanPenalty": 4
+    }
+  },
+  "topActions": [
+    "Close 3 ghost-done issue(s) — the work already shipped.",
+    "Review 7 stale issue(s); the top one is WEB-104 (62 days quiet).",
+    "Give 2 orphan issue(s) an owner or delete them."
+  ]
+}

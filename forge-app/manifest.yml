@@ -1,0 +1,100 @@
+# TriageLens — Jira backlog hygiene copilot (Forge app)
+#
+# Category: Apps for Software Teams
+# Bonus prizes: Best app with Atlassian MCP (rovo:mcp) + Best Agents (rovo:agent)
+#
+# NOTE: `app.id` is assigned by `forge register` (needs an Atlassian account).
+# Replace the placeholder below after registering. Everything else is complete.
+modules:
+  jira:projectPage:
+    - key: triagelens-project-page
+      resource: main
+      resolver:
+        function: resolver
+      title: TriageLens — Backlog health
+  jira:issuePanel:
+    - key: triagelens-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: TriageLens
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: triagelens-agent
+      name: TriageLens
+      description: >
+        Ask me what to clean up in a Jira project. I find ghost-done issues
+        (work shipped, ticket still open), stale issues and orphans, and I
+        score the backlog 0-100 so the team knows what to do first.
+      prompt: >
+        You are TriageLens, a Jira backlog hygiene copilot. When a user asks
+        what to clean up, triage or review in a project, call the triage
+        tools, then explain the findings in plain language: start with the
+        health score, then the ghost-done issues (close them first), then the
+        riskiest stale issues, then the orphans. Never invent issue keys or
+        numbers — only report what the tools returned. If a tool returns no
+        findings, say the backlog is clean.
+      conversationStarters:
+        - What should we clean up in this project?
+        - Which issues are ghost-done?
+        - What is our backlog health score?
+      actions:
+        - triagelens-triage
+        - triagelens-ghost-done
+        - triagelens-stale
+  rovo:mcp:
+    - key: triagelens-mcp
+      name: TriageLens MCP
+      tools:
+        - triagelens-triage
+        - triagelens-ghost-done
+        - triagelens-stale
+  action:
+    - key: triagelens-triage
+      name: Triage a project
+      description: >
+        Run the full backlog triage for a Jira project: ghost-done issues,
+        stale issues, orphans and a 0-100 health score with a grade.
+      function: actions
+      actionVerb: GET
+    - key: triagelens-ghost-done
+      name: Find ghost-done issues
+      description: >
+        List open issues whose work already shipped: the fixVersion was
+        released, the parent issue is Done, or the issue is linked to a Done
+        issue and untouched for 30+ days.
+      function: actions
+      actionVerb: GET
+    - key: triagelens-stale
+      name: Find stale issues
+      description: >
+        List open issues with no update in N days (default 30), ranked
+        riskiest first by days-stale times priority.
+      function: actions
+      actionVerb: GET
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: actions
+      handler: actions.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-FORGE-APP-ID
+  name: TriageLens
+  licensing:
+    enabled: false
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+  content:
+    styles:
+      - unsafe-inline
+  external:
+    fetch:
+      backend:
+        - "*.atlassian.net"

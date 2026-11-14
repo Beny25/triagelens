@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TriageLens — Backlog health 73/100 (grade C)</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:32px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:#94a3b8;margin:0 0 24px}
+.cards{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.card{background:#1e293b;border-radius:12px;padding:20px 24px;min-width:180px;flex:1}
+.card .n{font-size:34px;font-weight:800}.card .l{color:#94a3b8;font-size:13px;margin-top:4px}
+.score{font-size:44px;font-weight:800;color:#ffab00}
+h2{font-size:18px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:#94a3b8;font-weight:600;padding:8px;border-bottom:1px solid #334155}
+td{padding:8px;border-bottom:1px solid #1e293b;vertical-align:top}
+.pill{color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.actions{background:#1e293b;border-radius:12px;padding:16px 20px}
+.actions li{margin:6px 0}
+.note{color:#94a3b8;font-size:13px;margin-top:28px}
+</style></head><body>
+<h1>TriageLens — Jira backlog hygiene copilot</h1>
+<p class="sub">Project <strong>WEB</strong> · demo data (mock project WEB) · generated 2026-11-14 · Codegeist 2026 — Apps for Software Teams</p>
+<div class="cards">
+  <div class="card"><div class="score">73<span style="font-size:20px;color:#94a3b8">/100</span></div><div class="l">Backlog health · grade C</div></div>
+  <div class="card"><div class="n">12</div><div class="l">Open issues (2 done)</div></div>
+  <div class="card"><div class="n">3</div><div class="l">Ghost-done (work shipped, ticket open)</div></div>
+  <div class="card"><div class="n">7</div><div class="l">Stale (no update in 30+ days)</div></div>
+  <div class="card"><div class="n">2</div><div class="l">Orphans (no owner, no description, no links)</div></div>
+</div>
+<div class="actions"><strong>Top actions</strong><ul><li>Close 3 ghost-done issue(s) — the work already shipped.</li><li>Review 7 stale issue(s); the top one is WEB-104 (62 days quiet).</li><li>Give 2 orphan issue(s) an owner or delete them.</li></ul></div>
+<h2>Ghost-done — work shipped, ticket still open</h2>
+<table><tr><th>Issue</th><th>Summary</th><th>Priority</th><th>Quiet</th><th>Why it looks done</th></tr>
+<tr>
+  <td><strong>WEB-101</strong></td>
+  <td>Add password-reset email template</td>
+  <td><span class="pill" style="background:#ff5630">High</span></td>
+  <td>25d</td>
+  <td>Targets fixVersion 2.4.0, which already shipped, but the issue is still In Progress.</td>
+</tr><tr>
+  <td><strong>WEB-102</strong></td>
+  <td>Write unit tests for checkout totals</td>
+  <td><span class="pill" style="background:#ffab00">Medium</span></td>
+  <td>17d</td>
+  <td>Subtask of WEB-90, which is Done, but this subtask is still To Do.</td>
+</tr><tr>
+  <td><strong>WEB-103</strong></td>
+  <td>Migrate legacy settings page to new design</td>
+  <td><span class="pill" style="background:#2684ff">Low</span></td>
+  <td>44d</td>
+  <td>Linked to WEB-88 and untouched for 44 days — the work looks finished.</td>
+</tr></table>
+<h2>Stale — no update in 30+ days (riskiest first)</h2>
+<table><tr><th>Issue</th><th>Summary</th><th>Priority</th><th>Quiet</th><th>Reason</th></tr>
+<tr>
+  <td><strong>WEB-104</strong></td>
+  <td>Fix race condition in cart sync</td>
+  <td><span class="pill" style="background:#de350b">Highest</span></td>
+  <td>62d</td>
+  <td>No update in 62 days (last touched 2026-09-13).</td>
+</tr><tr>
+  <td><strong>WEB-107</strong></td>
+  <td>Audit third-party scripts for privacy compliance</td>
+  <td><span class="pill" style="background:#ff5630">High</span></td>
+  <td>51d</td>
+  <td>No update in 51 days (last touched 2026-09-24).</td>
+</tr><tr>
+  <td><strong>WEB-105</strong></td>
+  <td>Improve image lazy-loading on product pages</td>
+  <td><span class="pill" style="background:#ffab00">Medium</span></td>
+  <td>45d</td>
+  <td>No update in 45 days (last touched 2026-09-30).</td>
+</tr><tr>
+  <td><strong>WEB-108</strong></td>
+  <td> investigate flaky test</td>
+  <td><span class="pill" style="background:#ffab00">Medium</span></td>
+  <td>43d</td>
+  <td>No update in 43 days (last touched 2026-10-02).</td>
+</tr><tr>
+  <td><strong>WEB-103</strong></td>
+  <td>Migrate legacy settings page to new design</td>
+  <td><span class="pill" style="background:#2684ff">Low</span></td>
+  <td>44d</td>
+  <td>No update in 44 days (last touched 2026-10-01).</td>
+</tr><tr>
+  <td><strong>WEB-106</strong></td>
+  <td>Update footer copyright year</td>
+  <td><span class="pill" style="background:#2684ff">Low</span></td>
+  <td>38d</td>
+  <td>No update in 38 days (last touched 2026-10-07).</td>
+</tr><tr>
+  <td><strong>WEB-109</strong></td>
+  <td>TODO</td>
+  <td><span class="pill" style="background:#8993a4">Lowest</span></td>
+  <td>40d</td>
+  <td>No update in 40 days (last touched 2026-10-05).</td>
+</tr></table>
+<h2>Orphans — no owner, no description, no links</h2>
+<table><tr><th>Issue</th><th>Summary</th><th>Priority</th><th>Quiet</th><th>Reason</th></tr>
+<tr>
+  <td><strong>WEB-108</strong></td>
+  <td> investigate flaky test</td>
+  <td><span class="pill" style="background:#ffab00">Medium</span></td>
+  <td>43d</td>
+  <td>No assignee, no description and no linked issues — nothing explains this ticket.</td>
+</tr><tr>
+  <td><strong>WEB-109</strong></td>
+  <td>TODO</td>
+  <td><span class="pill" style="background:#8993a4">Lowest</span></td>
+  <td>40d</td>
+  <td>No assignee, no description and no linked issues — nothing explains this ticket.</td>
+</tr></table>
+<p class="note">TriageLens is a Forge app + MCP server for Atlassian Codegeist 2026. The same engine powers the Jira project page, the Rovo agent and the MCP tools. Demo data only — connect a real Jira project to triage live data.</p>
+</body></html>

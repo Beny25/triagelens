@@ -1,40 +1,86 @@
-import ForgeReconciler, { Text, Heading, SectionMessage, Table, Head, Row, Cell, Lozenge, Button, useState, useEffect } from "@forge/ui";
+import React, { useState, useEffect, useCallback } from "react";
+import ForgeReconciler, {
+  Text,
+  Heading,
+  SectionMessage,
+  DynamicTable,
+  Lozenge,
+  Button,
+  Stack,
+  Spinner,
+} from "@forge/react";
 import { invoke, view } from "@forge/bridge";
 
-const gradeTone = { A: "success", B: "success", C: "inProgress", D: "moved", F: "removed" };
+const gradeAppearance = { A: "success", B: "success", C: "inprogress", D: "moved", F: "removed" };
+
+async function currentProjectKey() {
+  try {
+    const ctx = await view.getContext();
+    return (
+      (ctx && ctx.extension && ctx.extension.project && ctx.extension.project.key) || "WEB"
+    );
+  } catch (e) {
+    return "WEB";
+  }
+}
 
 const App = () => {
   const [report, setReport] = useState(null);
   const [error, setError] = useState(null);
-  const [staleDays, setStaleDays] = useState(30);
+  const [loading, setLoading] = useState(true);
+  const staleDays = 30;
 
-  useEffect(async () => {
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
     try {
-      const ctx = await view.getContext();
-      const projectKey =
-        (ctx && ctx.extension && ctx.extension.project && ctx.extension.project.key) || "WEB";
+      const projectKey = await currentProjectKey();
       const data = await invoke("getTriage", { projectKey, staleDays });
       setReport(data);
     } catch (e) {
       setError(String(e && e.message ? e.message : e));
+    } finally {
+      setLoading(false);
     }
-  }, [staleDays]);
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  if (loading && !report) {
+    return (
+      <Stack space="space.100">
+        <Spinner />
+        <Text>Running the triage…</Text>
+      </Stack>
+    );
+  }
 
   if (error) {
     return (
-      <SectionMessage title="TriageLens could not read this project" appearance="error">
-        <Text>{error}</Text>
-      </SectionMessage>
+      <Stack space="space.200">
+        <SectionMessage title="TriageLens could not read this project" appearance="error">
+          <Text>{error}</Text>
+        </SectionMessage>
+        <Button appearance="primary" onClick={load}>
+          Try again
+        </Button>
+      </Stack>
     );
   }
-  if (!report) return <Text>Running the triage…</Text>;
+
+  if (!report) return <Text>No triage data yet.</Text>;
 
   const { health } = report;
   return (
-    <>
+    <Stack space="space.300">
       <Heading size="large">
         TriageLens — Backlog health {health.score}/100 (grade {health.grade})
       </Heading>
+      <Lozenge appearance={gradeAppearance[health.grade] || "default"} isBold>
+        Grade {health.grade}
+      </Lozenge>
       <Text>
         {report.openCount} open issues, {report.doneCount} done.{" "}
         {health.breakdown.ghostDoneCount} ghost-done · {health.breakdown.staleCount} stale ·{" "}
@@ -46,70 +92,96 @@ const App = () => {
         ))}
       </SectionMessage>
 
-      <Heading size="medium">Ghost-done — work shipped, ticket still open ({report.ghostDone.length})</Heading>
+      <Heading size="medium">
+        Ghost-done — work shipped, ticket still open ({report.ghostDone.length})
+      </Heading>
       {report.ghostDone.length === 0 ? (
         <Text>None. Nothing shipped without being closed.</Text>
       ) : (
-        <Table>
-          <Head>
-            <Cell><Text>Issue</Text></Cell>
-            <Cell><Text>Priority</Text></Cell>
-            <Cell><Text>Why it looks done</Text></Cell>
-          </Head>
-          {report.ghostDone.map((f) => (
-            <Row key={f.key}>
-              <Cell><Text>{f.key} — {f.summary}</Text></Cell>
-              <Cell><Lozenge appearance={f.priority === "Highest" || f.priority === "High" ? "removed" : "default"} text={f.priority} /></Cell>
-              <Cell><Text>{f.reason}</Text></Cell>
-            </Row>
-          ))}
-        </Table>
+        <DynamicTable
+          head={{
+            cells: [
+              { key: "issue", content: "Issue" },
+              { key: "priority", content: "Priority" },
+              { key: "why", content: "Why it looks done" },
+            ],
+          }}
+          rows={report.ghostDone.map((f) => ({
+            key: f.key,
+            cells: [
+              { key: "issue", content: `${f.key} — ${f.summary}` },
+              {
+                key: "priority",
+                content: (
+                  <Lozenge
+                    appearance={f.priority === "Highest" || f.priority === "High" ? "removed" : "default"}
+                  >
+                    {f.priority}
+                  </Lozenge>
+                ),
+              },
+              { key: "why", content: f.reason },
+            ],
+          }))}
+        />
       )}
 
-      <Heading size="medium">Stale — no update in {staleDays}+ days ({report.stale.length})</Heading>
+      <Heading size="medium">
+        Stale — no update in {staleDays}+ days ({report.stale.length})
+      </Heading>
       {report.stale.length === 0 ? (
         <Text>None. Every open issue was touched recently.</Text>
       ) : (
-        <Table>
-          <Head>
-            <Cell><Text>Issue</Text></Cell>
-            <Cell><Text>Quiet for</Text></Cell>
-            <Cell><Text>Owner</Text></Cell>
-          </Head>
-          {report.stale.slice(0, 10).map((f) => (
-            <Row key={f.key}>
-              <Cell><Text>{f.key} — {f.summary}</Text></Cell>
-              <Cell><Text>{f.daysSinceUpdate} days</Text></Cell>
-              <Cell><Text>{f.assignee || "Unassigned"}</Text></Cell>
-            </Row>
-          ))}
-        </Table>
+        <DynamicTable
+          head={{
+            cells: [
+              { key: "issue", content: "Issue" },
+              { key: "quiet", content: "Quiet for" },
+              { key: "owner", content: "Owner" },
+            ],
+          }}
+          rows={report.stale.slice(0, 10).map((f) => ({
+            key: f.key,
+            cells: [
+              { key: "issue", content: `${f.key} — ${f.summary}` },
+              { key: "quiet", content: `${f.daysSinceUpdate} days` },
+              { key: "owner", content: f.assignee || "Unassigned" },
+            ],
+          }))}
+        />
       )}
 
-      <Heading size="medium">Orphans — no owner, no description, no links ({report.orphans.length})</Heading>
+      <Heading size="medium">
+        Orphans — no owner, no description, no links ({report.orphans.length})
+      </Heading>
       {report.orphans.length === 0 ? (
         <Text>None. Every issue has an owner or some context.</Text>
       ) : (
-        <Table>
-          <Head>
-            <Cell><Text>Issue</Text></Cell>
-            <Cell><Text>Summary</Text></Cell>
-          </Head>
-          {report.orphans.map((f) => (
-            <Row key={f.key}>
-              <Cell><Text>{f.key}</Text></Cell>
-              <Cell><Text>{f.summary}</Text></Cell>
-            </Row>
-          ))}
-        </Table>
+        <DynamicTable
+          head={{
+            cells: [
+              { key: "issue", content: "Issue" },
+              { key: "summary", content: "Summary" },
+            ],
+          }}
+          rows={report.orphans.map((f) => ({
+            key: f.key,
+            cells: [
+              { key: "issue", content: f.key },
+              { key: "summary", content: f.summary },
+            ],
+          }))}
+        />
       )}
-      <Button text="Refresh" onClick={async () => {
-        const ctx = await view.getContext();
-        const projectKey = (ctx && ctx.extension && ctx.extension.project && ctx.extension.project.key) || "WEB";
-        setReport(await invoke("getTriage", { projectKey, staleDays }));
-      }} />
-    </>
+      <Button appearance="primary" onClick={load} isDisabled={loading}>
+        {loading ? "Refreshing…" : "Refresh"}
+      </Button>
+    </Stack>
   );
 };
 
-ForgeReconciler.render(<App />);
+ForgeReconciler.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);

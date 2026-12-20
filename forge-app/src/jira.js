@@ -78,19 +78,27 @@ const SEARCH_FIELDS =
 
 export async function fetchProjectIssues(projectKey) {
   const out = [];
-  let startAt = 0;
   const maxResults = 100;
-  for (;;) {
+  // The enhanced JQL search endpoint paginates with nextPageToken/isLast;
+  // startAt/total from the old /search endpoint are not supported there.
+  let nextPageToken = null;
+  for (let page = 0; page < 20; page += 1) {
+    const jql = `project = ${projectKey} ORDER BY updated DESC`;
     const res = await api
-      .asApp()
+      .asUser()
       .requestJira(
-        route`/rest/api/3/search/jql?jql=${`project = ${projectKey} ORDER BY updated DESC`}&fields=${SEARCH_FIELDS}&startAt=${startAt}&maxResults=${maxResults}`,
+        nextPageToken
+          ? route`/rest/api/3/search/jql?jql=${jql}&fields=${SEARCH_FIELDS}&maxResults=${maxResults}&nextPageToken=${nextPageToken}`
+          : route`/rest/api/3/search/jql?jql=${jql}&fields=${SEARCH_FIELDS}&maxResults=${maxResults}`,
       );
-    if (!res.ok) throw new Error(`Jira search failed (${res.status})`);
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      throw new Error(`Jira search failed (${res.status}) ${detail.slice(0, 200)}`);
+    }
     const body = await res.json();
     for (const raw of body.issues || []) out.push(mapJiraIssue(raw));
-    startAt += (body.issues || []).length;
-    if (startAt >= (body.total || 0) || (body.issues || []).length === 0) break;
+    if (body.isLast || !body.nextPageToken || (body.issues || []).length === 0) break;
+    nextPageToken = body.nextPageToken;
   }
   return out;
 }

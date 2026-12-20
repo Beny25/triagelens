@@ -9,12 +9,14 @@ modules:
   jira:projectPage:
     - key: triagelens-project-page
       resource: main
+      render: native
       resolver:
         function: resolver
       title: TriageLens — Backlog health
   jira:issuePanel:
     - key: triagelens-issue-panel
       resource: main
+      render: native
       resolver:
         function: resolver
       title: TriageLens
@@ -84,7 +86,6 @@ app:
   runtime:
     name: nodejs24.x
   id: ari:cloud:ecosystem::app/REPLACE-WITH-FORGE-APP-ID
-  name: TriageLens
   licensing:
     enabled: false
 permissions:
@@ -94,7 +95,3 @@ permissions:
   content:
     styles:
       - unsafe-inline
-  external:
-    fetch:
-      backend:
-        - "*.atlassian.net"

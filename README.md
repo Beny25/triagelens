@@ -3,6 +3,12 @@
 **Atlassian Codegeist 2026** · Category: **Apps for Software Teams** ·
 Bonus prizes: **Best app with Atlassian MCP** + **Best Agents (Rovo)**
 
+**Status: Submitted** — [Devpost project page](https://devpost.com/software/triagelens-backlog-health-copilot)
+
+**Demo video:** [TriageLens — Backlog Health Copilot | Live demo in Jira Cloud](https://youtu.be/sqjc6OhIK6k)
+— live screen recording of the Forge app running inside Jira Cloud
+(backlog health score 78/100, grade B, 3 ghost-done, 3 orphans flagged).
+
 TriageLens finds the tickets your team forgot to close. It reads a Jira
 project and reports three things nobody checks by hand:
 
